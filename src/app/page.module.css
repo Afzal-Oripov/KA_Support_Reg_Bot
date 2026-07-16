@@ -1,67 +1,80 @@
 .mainContainer {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 32px 16px;
+  padding: 48px 24px 0px 24px;
   background: #f8f8f6;
 }
 
 .form {
   width: 100%;
-  max-width: 520px;
+  max-width: 800px;
   display: flex;
   flex-direction: column;
-  padding: 32px;
+  padding: 40px;
   background: #fff;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #d1d1d1;
   border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(15,23,42,.05);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, .1);
 }
 
 .header {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .header h1 {
   margin: 0;
-  font-size: 2rem;
+  font-size: 2.25rem;
   font-weight: 700;
   color: #111827;
+  word-wrap: break-word;
 }
 
 .header p {
-  margin-top: 8px;
-  color: #4b5563;
-  line-height: 1.5;
+  margin-top: 10px;
+  color: #374151;
+  line-height: 1.6;
 }
 
 .form label {
   display: flex;
-  flex-direction: column;
-  margin-top: 14px;
-  font-weight: 500;
-  color: #374151;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 1rem;
+}
+
+.iconLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #4b5563;
 }
 
 .form input,
 .form select,
 .form textarea {
   width: 100%;
-  margin-top: 8px;
-  padding: 12px 14px;
-  border: 1px solid #d6d3d1;
-  border-radius: 10px;
-  font-size: .95rem;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid #c4c4c4;
+  border-radius: 12px;
+  font-size: 1rem;
   background: #fff;
   color: #111827;
   transition: border-color .2s, box-shadow .2s;
   outline: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
 }
 
 .form input::placeholder,
 .form textarea::placeholder {
-  color: #9ca3af;
+  color: #6b7280;
 }
 
 .form input[type="date"],
@@ -87,47 +100,378 @@
 .form input:focus,
 .form select:focus,
 .form textarea:focus {
-  border-color: #4b5563;
-  box-shadow: 0 0 0 4px rgba(75,85,99,.08);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .15);
 }
 
 .form small {
-  margin-top: 8px;
-  color: #4b5563;
+  margin-top: 10px;
+  color: #374151;
 }
 
-.form button {
-  margin-top: 28px;
-  padding: 14px;
-  border: none;
-  border-radius: 10px;
-  background: #374151;
+.submitBtn {
+  margin-bottom: 12px;
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #d6dee8;
+  border-radius: 14px;
+  background: #4b6584;
   color: #fff;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background .2s, transform .15s;
+
+  transition:
+    background-color .25s ease,
+    transform .2s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+  box-shadow: 0 8px 20px rgba(75, 101, 132, 0.18);
+
 }
 
-.form button:hover:not(:disabled){
-  background:#4b5563;
+.submitBtn:hover:not(:disabled) {
+  background: #3f5875;
+  border-color: #3f5875;
+  box-shadow: 0 12px 28px rgba(63, 88, 117, 0.24);
+  transform: translateY(-2px);
+
 }
 
-.form button:active:not(:disabled){
-  transform:translateY(1px);
+.submitBtn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(63, 88, 117, 0.18);
+
 }
 
-.form button:disabled {
-  background: #aaa;
+.submitBtn:disabled {
+  background: #cbd5e1;
+  border-color: #cbd5e1;
+  color: #ffffff;
+  box-shadow: none;
   cursor: not-allowed;
+
 }
 
 .error {
-  margin-top: 14px;
+  margin-top: 16px;
   color: #b42318;
 }
 
 .success {
-  margin-top: 14px;
+  margin-top: 16px;
   color: #166534;
+  font-weight: 600;
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.slot {
+  padding: 14px 0;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+  color: #111827;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slot:hover {
+  border-color: #869fc2;
+  background: #9eacc2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(106, 135, 175, .12);
+}
+
+.activeSlot {
+  background: linear-gradient(135deg, #5c7395, #465d7d);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(70, 93, 125, .28);
+}
+
+.teacherCards {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.teacherCard {
+  flex: 1 1 280px;
+  max-width: 320px;
+  padding: 20px 18px;
+  color: #e9ecf3;
+  border-radius: 16px;
+  background: #4b6584;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+  transition: border-color .3s, box-shadow .3s, transform .2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.teacherCard:hover {
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.15);
+  transform: scale(1.03);
+}
+
+.teacherCardSelected {
+  background: rgba(31, 54, 82, 1);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, .2);
+}
+
+.teacherName {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #e9ecf3;
+  word-wrap: break-word;
+  text-align: center;
+}
+
+.teacherHours {
+  font-size: 0.9rem;
+  color: #bfcbdb;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+.successModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+}
+
+.successModalCard {
+  background: #fff;
+  padding: 32px 40px;
+  border-radius: 24px;
+  box-shadow: 0 12px 36px rgba(22, 101, 52, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 360px;
+  text-align: center;
+}
+
+.successModalCard p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #166534;
+}
+
+.footer {
+  width: 100%;
+  margin-top: 48px;
+  padding: 32px 20px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footerBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footerLogo {
+  border-radius: 10px;
+  transition: transform .25s ease;
+}
+
+.footerLogo:hover {
+  transform: scale(1.05);
+}
+
+.footerHeading {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: .2px;
+}
+
+.footerNav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+
+  font-size: .95rem;
+}
+
+.footerLink {
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .25s ease;
+}
+
+.footerLink:hover {
+  color: #4b6584;
+}
+
+.footerSeparator {
+  color: #cbd5e1;
+  user-select: none;
+}
+
+.footerDivider {
+  width: 90px;
+  height: 2px;
+
+  background: #d6dee8;
+
+  border-radius: 999px;
+}
+
+.footerCopyright {
+  margin: 0;
+  font-size: .88rem;
+  color: #94a3b8;
+}
+
+.footerDev {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+
+  font-size: .85rem;
+  color: #94a3b8;
+}
+
+.footerDevLink {
+  color: #4b6584;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .25s ease;
+}
+
+.footerDevLink:hover {
+  color: #2f4865;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 40px 16px 48px;
+    gap: 16px;
+  }
+
+  .footerHeading {
+    font-size: 1.25rem;
+  }
+
+  .footerNav {
+    gap: 10px;
+    font-size: .9rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .form {
+    padding: 32px 28px;
+    max-width: 100%;
+  }
+
+  .slotGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .slot {
+    padding: 16px 0;
+    font-size: 1.05rem;
+  }
+
+  .teacherCards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .teacherCard {
+    width: 100%;
+    max-width: 280px;
+    margin: 8px;
+  }
+
+  .footer {
+    padding: 28px 18px 32px;
+    gap: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .mainContainer {
+    padding: 24px 12px;
+  }
+
+  .form {
+    padding: 28px 20px;
+  }
+
+  .slotGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .slot {
+    padding: 20px 0;
+    font-size: 1.15rem;
+    border-radius: 18px;
+  }
+
+  .submitBtn {
+    padding: 18px;
+    font-size: 1.15rem;
+  }
+
+  .teacherCards {
+    gap: 16px;
+  }
+
+  .teacherCard {
+    padding: 20px 16px;
+    border-radius: 18px;
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  .footer {
+    gap: 12px;
+    font-size: 0.9rem;
+    padding: 36px 16px 44px;
+  }
 }
